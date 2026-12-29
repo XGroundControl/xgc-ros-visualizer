@@ -1,0 +1,141 @@
+{
+  "schema": "xgc.interfaces.v1",
+  "owner": "xgc-ros-visualizer",
+  "provides": [
+    {
+      "id": "visualization.recorded-prediction-style",
+      "major": 1,
+      "artifact": "source:src/render/recorded_prediction_style.json",
+      "definition": "src/render/recorded_prediction_style.json",
+      "test": "test/prediction_style_test.cpp"
+    }
+  ],
+  "consumes": [
+    {
+      "id": "vrpn.tracker",
+      "major": 1,
+      "owner": "xgc-vrpn-zenoh",
+      "minimum": "xgc-vrpn-zenoh-dev",
+      "phases": [
+        "build",
+        "schema"
+      ],
+      "surface": "schema",
+      "install": "none",
+      "release": "rebuild",
+      "callsite": "src/transport/vrpn_pose_input.cpp",
+      "test": "test/installed_node_probe.py",
+      "producer_output": "xgc-vrpn-zenoh-dev",
+      "ci_input": true,
+      "requires": true
+    },
+    {
+      "id": "wire.message",
+      "major": 1,
+      "owner": "xgc-protobuf",
+      "minimum": "xgc-protobuf-dev",
+      "phases": [
+        "build",
+        "schema"
+      ],
+      "surface": "schema",
+      "install": "none",
+      "release": "rebuild",
+      "callsite": "CMakeLists.txt",
+      "test": "test/installed_node_probe.py",
+      "producer_output": "xgc-protobuf-dev",
+      "ci_input": true,
+      "requires": true
+    },
+    {
+      "id": "xrpc.http-headers",
+      "major": 2,
+      "owner": "xgc-xrpc",
+      "minimum": "libxgc-xrpc-dev",
+      "phases": [
+        "build"
+      ],
+      "surface": "headers",
+      "install": "none",
+      "release": "rebuild",
+      "callsite": "src/server/rpc.cpp",
+      "test": "test/installed_node_probe.py",
+      "producer_output": "libxgc-xrpc-dev",
+      "ci_input": true,
+      "requires": true
+    },
+    {
+      "id": "xrpc.http-shared",
+      "major": 2,
+      "owner": "xgc-xrpc",
+      "minimum": "libxgc-xrpc3",
+      "phases": [
+        "runtime"
+      ],
+      "surface": "abi",
+      "install": "required",
+      "release": "verify",
+      "callsite": "src/server/rpc.cpp",
+      "test": "test/installed_node_probe.py"
+    },
+    {
+      "id": "zenoh.sdk",
+      "major": 1,
+      "owner": "xgc-zenoh",
+      "minimum": "xgc-zenoh",
+      "phases": [
+        "build"
+      ],
+      "surface": "headers",
+      "install": "none",
+      "release": "rebuild",
+      "callsite": "src/transport/zenoh_input.cpp",
+      "test": "test/zenoh_input_test.cpp",
+      "producer_output": "xgc-zenoh",
+      "ci_input": true,
+      "requires": true
+    },
+    {
+      "id": "robot.mecanum.noetic",
+      "major": 1,
+      "owner": "xgc-ros-noetic-mecanum-description",
+      "minimum": "ros-noetic-xgc-mecanum-description",
+      "phases": [
+        "runtime"
+      ],
+      "surface": "resource",
+      "install": "required",
+      "release": "verify",
+      "callsite": "src/render/robots/mecanum_ugv_visualizer.cpp",
+      "test": ".xgc2/scripts/check_installed_packages.sh"
+    },
+    {
+      "id": "robot.fs150.noetic",
+      "major": 1,
+      "owner": "xgc-ros-noetic-fs150-description",
+      "minimum": "ros-noetic-xgc-fs150-description",
+      "phases": [
+        "runtime"
+      ],
+      "surface": "resource",
+      "install": "required",
+      "release": "verify",
+      "callsite": "src/render/robots/fs150_uav_visualizer.cpp",
+      "test": ".xgc2/scripts/check_installed_packages.sh"
+    },
+    {
+      "id": "robot.scout.noetic",
+      "major": 1,
+      "owner": "xgc-ros-noetic-scout-description",
+      "minimum": "ros-noetic-xgc-scout-description",
+      "phases": [
+        "runtime"
+      ],
+      "surface": "resource",
+      "install": "required",
+      "release": "verify",
+      "callsite": "src/render/robots/scout_ugv_visualizer.cpp",
+      "test": ".xgc2/scripts/check_installed_packages.sh"
+    }
+  ]
+}

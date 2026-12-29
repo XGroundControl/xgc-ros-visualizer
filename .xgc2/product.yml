@@ -1,0 +1,57 @@
+apt:
+  depends:
+  - libxgc-xrpc3 (>= 0.2.1-9~focal)
+  - ros-noetic-rosbag
+  - ros-noetic-xgc-fs150-description
+  - ros-noetic-xgc-scout-description
+  - ros-noetic-xgc-mecanum-description
+  distribution: focal
+  install:
+  - ros-noetic-xgc-ros-visualizer
+  package_distributions:
+    ros-noetic-xgc-ros-visualizer:
+    - focal
+  packages:
+  - ros-noetic-xgc-ros-visualizer
+id: xgc-ros-visualizer
+kind: ros1-apt
+name: ROS Visualizer
+ownership:
+  paths:
+  - /opt/ros/noetic/share/xgc2_ros_visualizer
+  - /opt/ros/noetic/include/xgc2_ros_visualizer
+  - /opt/ros/noetic/lib/pkgconfig/xgc2_ros_visualizer.pc
+  - /opt/ros/noetic/lib/xgc2_ros_visualizer
+  - /opt/ros/noetic/lib/libxgc2_ros_visualizer_runtime.so
+  - /opt/ros/noetic/lib/libxgc2_ros_visualizer_contract.so
+  - /usr/share/xgc2/process-definitions/xgc2-ros-visualizer.json
+release:
+  apt_versions:
+    focal: 0.6.0-8~focal
+  ci_workflow: ci.yml
+  dependency_policy:
+    xgc-protobuf: rebuild
+    xgc-ros-noetic-fs150-description: verify
+    xgc-ros-noetic-mecanum-description: verify
+    xgc-ros-noetic-scout-description: verify
+    xgc-vrpn-zenoh: rebuild
+    xgc-xrpc: rebuild
+    xgc-zenoh: rebuild
+  ref: main
+  repository: XGroundControl/xgc-ros-visualizer
+  requires:
+  - xgc-xrpc
+  - xgc-zenoh
+  - xgc-protobuf
+  - xgc-vrpn-zenoh
+  workflow: release.yml
+ros:
+  distro: noetic
+  packages:
+  - xgc2_ros_visualizer
+schema: xgc2.product.v1
+summary: ROS 1 visualization server with per-robot profiles and publication rates.
+usage:
+  install: sudo apt install ros-noetic-xgc-ros-visualizer
+  smoke_test: rospack find xgc2_ros_visualizer
+version: 0.6.0-8
