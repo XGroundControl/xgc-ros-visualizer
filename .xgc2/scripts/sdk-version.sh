@@ -8,7 +8,7 @@ case "$package:$suite" in
   libxgc-xrpc-dev:focal) target=0.2.1-9~focal bootstrap=0.2.1-9~focal ;;
   xgc-zenoh:focal) target=1.10.2-3~focal bootstrap=1.10.2-3~focal ;;
   xgc-protobuf-dev:focal) target=0.9.0-7~focal bootstrap=0.9.0-7~focal ;;
-  xgc-vrpn-zenoh-dev:focal) target=0.1.0-11~focal bootstrap=0.1.0-11~focal ;;
+  xgc-vrpn-zenoh-dev:focal) target=0.1.0-12~focal bootstrap=0.1.0-12~focal ;;
   ros-noetic-xgc-fs150-description:focal) target=0.1.0-14 bootstrap=0.1.0-14 ;;
   ros-noetic-xgc-scout-description:focal) target=0.4.10-19 bootstrap=0.4.10-19 ;;
   ros-noetic-xgc-mecanum-description:focal) target=0.1.0-13 bootstrap=0.1.0-13 ;;

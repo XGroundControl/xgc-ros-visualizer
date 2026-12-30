@@ -92,9 +92,16 @@ if start >= 0:
             self.assertNotIn(forbidden, calls[0]['body'])
         for call in calls:
             self.assertIn('XGC2_APT_SOURCE_URL', call['args'])
-            self.assertIn('XGC2_APT_OVERLAY_URL', call['args'])
+            self.assertNotIn('XGC2_APT_OVERLAY_URL', call['args'])
             self.assertIn('bash /source/.xgc2/scripts/product-apt.sh focal', call['body'])
             self.assertNotIn('trusted=yes', call['body'])
+
+    def test_staging_input_is_refused_before_starting_a_container(self):
+        self.env["XGC2_APT_OVERLAY_URL"] = "https://example.invalid/staging/demo"
+        result = self.build()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("published package index", result.stderr)
+        self.assertFalse((self.root / "docker.jsonl").exists())
 
     def test_each_selected_sdk_rejects_index_drift(self):
         for package in self.pins:
@@ -136,6 +143,9 @@ if start >= 0:
         self.assertIsNotNone(dependency)
         self.assertEqual(dependency.get('version_eq'), self.pins['xgc-zenoh'])
         self.assertIsNone(package.find("exec_depend[.='xgc-zenoh']"))
+        tracker = package.find("build_depend[.='xgc-vrpn-zenoh-dev']")
+        self.assertEqual(tracker.get("version_eq"), self.pins["xgc-vrpn-zenoh-dev"])
+        self.assertIsNone(package.find("exec_depend[.='xgc-vrpn-zenoh-dev']"))
         self.assertIn('find_package(zenohc 1.10.2 EXACT CONFIG REQUIRED)', (ROOT/'CMakeLists.txt').read_text())
         self.assertIsNone(package.find("build_depend[.='fs150_description']"))
         self.assertIn("ros-noetic-xgc-fs150-description", (ROOT/".xgc2/scripts/sdk-version.sh").read_text())

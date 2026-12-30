@@ -1,5 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
+if [[ -n "${XGC2_APT_OVERLAY_URL:-}" ]]; then
+  echo "Only the published package index is supported." >&2
+  exit 1
+fi
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 image=ghcr.io/xgc-team/xgc2-images/xgc2-build-focal-full-noetic:1.0.8@sha256:fce2d76fddf4f6439bf0a188249b731650febdc163befc360bed186b269d252a
 cxx="g++"
@@ -40,7 +44,7 @@ host_uid="$(id -u)"
 host_gid="$(id -g)"
 # Build as the calling user. Runtime models are loaded only for tests.
 docker run --rm -i --cpus 1 \
-  -e XGC2_APT_SOURCE_URL -e XGC2_APT_OVERLAY_URL -e XGC2_DEPENDENCY_SET_DIGEST \
+  -e XGC2_APT_SOURCE_URL -e XGC2_DEPENDENCY_SET_DIGEST \
   -e HOME=/tmp -e ROS_HOME=/tmp/ros-home -e ROS_LOG_DIR=/tmp/ros-log -e ROS_IP=127.0.0.1 \
   -e XGC2_BUILD_CXX="$cxx" -e XGC2_EXTERNAL_ZENOHC="$external_sdk" \
   -e XGC2_RUN_SOURCE_TESTS="${XGC2_RUN_SOURCE_TESTS:-1}" \
@@ -112,7 +116,7 @@ ZENOHC_PREFIX="$sdk_prefix" /source/.xgc2/scripts/package_debs.sh --install-root
 '
 EOF
 docker run --rm -i --cpus 1 \
-  -e XGC2_APT_SOURCE_URL -e XGC2_APT_OVERLAY_URL -e XGC2_DEPENDENCY_SET_DIGEST \
+  -e XGC2_APT_SOURCE_URL -e XGC2_DEPENDENCY_SET_DIGEST \
   -e HOME=/tmp -e ROS_HOME=/tmp/ros-home -e ROS_LOG_DIR=/tmp/ros-log -e ROS_IP=127.0.0.1 \
   -e XGC2_RUN_LONG_TESTS="${XGC2_RUN_LONG_TESTS:-0}" \
   -v "$repo_root:/source:ro" -v "$output_dir:/out:ro" \

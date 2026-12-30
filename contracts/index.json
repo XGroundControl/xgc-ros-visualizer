@@ -22,7 +22,7 @@
       ],
       "surface": "schema",
       "install": "none",
-      "release": "rebuild",
+      "release": "verify",
       "callsite": "src/transport/vrpn_pose_input.cpp",
       "test": "test/installed_node_probe.py",
       "producer_output": "xgc-vrpn-zenoh-dev",

@@ -13,7 +13,7 @@
   <exec_depend>mecanum_description</exec_depend>
   <build_depend>libxgc-xrpc-dev</build_depend><exec_depend version_gte="0.2.1-9~focal">libxgc-xrpc3</exec_depend>
   <build_depend version_eq="1.10.2-3~focal">xgc-zenoh</build_depend>
-  <build_depend>xgc-protobuf-dev</build_depend><build_depend>xgc-vrpn-zenoh-dev</build_depend>
+  <build_depend>xgc-protobuf-dev</build_depend><build_depend version_eq="0.1.0-12~focal">xgc-vrpn-zenoh-dev</build_depend>
   <build_depend>protobuf-compiler</build_depend><build_depend>libprotobuf-dev</build_depend>
   <build_depend>libjsoncpp-dev</build_depend><exec_depend>libjsoncpp1</exec_depend>
   <build_export_depend>libjsoncpp-dev</build_export_depend>

@@ -27,14 +27,14 @@ ownership:
   - /usr/share/xgc2/process-definitions/xgc2-ros-visualizer.json
 release:
   apt_versions:
-    focal: 0.6.0-8~focal
+    focal: 0.6.0-9~focal
   ci_workflow: ci.yml
   dependency_policy:
     xgc-protobuf: rebuild
     xgc-ros-noetic-fs150-description: verify
     xgc-ros-noetic-mecanum-description: verify
     xgc-ros-noetic-scout-description: verify
-    xgc-vrpn-zenoh: rebuild
+    xgc-vrpn-zenoh: verify
     xgc-xrpc: rebuild
     xgc-zenoh: rebuild
   ref: main
@@ -54,4 +54,4 @@ summary: ROS 1 visualization server with per-robot profiles and publication rate
 usage:
   install: sudo apt install ros-noetic-xgc-ros-visualizer
   smoke_test: rospack find xgc2_ros_visualizer
-version: 0.6.0-8
+version: 0.6.0-9
