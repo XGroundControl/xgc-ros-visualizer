@@ -31,7 +31,6 @@ permissions:
 env:
   EXPECTED_SOURCE_SHA: ${{ inputs.expected_source_sha }}
   EXPECTED_VERSION: ${{ inputs.expected_version }}
-  XGC2_APT_OVERLAY_URL: ${{ inputs.apt_overlay_url }}
   XGC2_DEPENDENCY_SET_DIGEST: ${{ inputs.dependency_set_digest }}
 jobs:
   prepare-contract:
@@ -53,7 +52,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$EXPECTED_SOURCE_SHA"
           case "$PREPARE_ACTION" in release|compatibility-verify) ;; *) exit 1 ;; esac
           [[ -z "$DEPENDENCY_SET_DIGEST" || "$DEPENDENCY_SET_DIGEST" =~ ^[0-9a-f]{64}$ ]]
-          [[ -z "$APT_OVERLAY_URL" || "$DEPENDENCY_SET_DIGEST" =~ ^[0-9a-f]{64}$ ]]
+          [[ -z "$APT_OVERLAY_URL" ]]
   build:
     needs: prepare-contract
     name: package-tests-debs-${{ matrix.name }}
